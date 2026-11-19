@@ -37,7 +37,7 @@ export async function requireUser(request: Request) {
 
 const requestContext = new Elysia({ name: 'api-context' })
     .derive(() => ({ log: useLogger() }))
-    .error(({ error, status }) => {
+    .onError(({ error, status }) => {
         if (error instanceof NotFound) return status(404, { message: 'Not found.' });
         if (error instanceof ApiError)
             return status(error.status, { message: error.message, code: error.code });

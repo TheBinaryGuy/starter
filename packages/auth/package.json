@@ -17,12 +17,12 @@
         "@repo/db": "workspace:*",
         "@repo/emails": "workspace:*",
         "@repo/env": "workspace:*",
-        "better-auth": "1.7.15"
+        "better-auth": "1.7.26"
     },
     "devDependencies": {
         "@repo/config": "workspace:*",
         "@types/bun": "1.4.4",
         "typescript": "7.0.2",
-        "vitest": "^5.0.5"
+        "vitest": "5.1.1"
     }
 }
