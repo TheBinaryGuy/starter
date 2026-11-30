@@ -1,0 +1,35 @@
+.env.example
+  s_157ed8b5e5e145::t_1a784478620749 46-51
+README.md
+  s_157ed8b5e5e145::t_6160f7c1d98fe6 13,119-128
+apps/web/nitro.config.ts
+  s_157ed8b5e5e145::t_14a2fb921af6ed 13
+apps/web/server/plugins/otlp.ts
+  s_157ed8b5e5e145::t_14f04106994771 1-9
+compose.yaml
+  s_157ed8b5e5e145::t_2ceee9a0e2e005 59-64
+packages/env/src/app.ts
+  s_157ed8b5e5e145::t_df6f994ab94ff6 28-31
+packages/logging/package.json
+  s_157ed8b5e5e145::t_c64757dd1a0136 11-14
+packages/logging/src/otlp.ts
+  s_157ed8b5e5e145::t_db5bd0970adc70 1-13
+turbo.json
+  s_157ed8b5e5e145::t_3c3c1c69fd1569 29-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "86822c84826a27035561db9f91bb4b9027e2451e",
+  "prompts": {},
+  "sessions": {
+    "s_157ed8b5e5e145": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6dca5c7-bd40-4aec-a8c9-1165c4647cf7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "TheBinaryGuy <hello@thebinary.dev>"
+    }
+  }
+}
