@@ -1,0 +1,35 @@
+apps/web/vite.config.ts
+  s_566b8e0c4467a4::t_6bf22a1961d85a 35-37
+bun.lock
+  s_566b8e0c4467a4::t_d33c30a4ec011e 156
+package.json
+  s_566b8e0c4467a4::t_9dd769adb3571d 46-47
+packages/db/Dockerfile
+  s_566b8e0c4467a4::t_a13a717de2a865 21-22
+packages/db/package.json
+  s_566b8e0c4467a4::t_01a13a0470c15c 27,34
+packages/db/src/client.ts
+  s_566b8e0c4467a4::t_522bf92388ec02 2,5-7
+packages/db/src/migrate.ts
+  s_566b8e0c4467a4::t_a5c3e69dfe5d46 1-23
+packages/db/test/database.ts
+  s_566b8e0c4467a4::t_ae5cfa4f3ef7ea 4,6,12,45,47-48,69,71-72,80
+patches/drizzle-orm@1.0.0-rc.6.patch
+  s_566b8e0c4467a4::t_da3a6abd97458c 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "86995c7548d66ec6f74e0f7d16dc785bea336202",
+  "prompts": {},
+  "sessions": {
+    "s_566b8e0c4467a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6dac3959-035d-4ca2-88ce-5a4e2c0efc5a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "TheBinaryGuy <hello@thebinary.dev>"
+    }
+  }
+}
