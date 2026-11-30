@@ -32,6 +32,9 @@ export default defineConfig({
         allowedHosts: ['.ts.net'],
     },
     resolve: { tsconfigPaths: true },
+    // The dependency scan reads every route's imports, the server-only API route's among them, and
+    // would pre-bundle Drizzle's Postgres driver for the browser, which it has no build for.
+    optimizeDeps: { exclude: ['drizzle-orm'] },
     build: {
         rolldownOptions: {
             // Base UI and TanStack Query mark modules "use client" for React Server Components,

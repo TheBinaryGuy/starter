@@ -18,8 +18,8 @@ COPY --from=deps /app/packages/db/node_modules ./packages/db/node_modules
 COPY --from=deps /app/packages/env/node_modules ./packages/env/node_modules
 COPY packages/env/package.json ./packages/env/package.json
 COPY packages/env/src ./packages/env/src
-COPY packages/db/package.json packages/db/drizzle.config.ts ./packages/db/
-COPY packages/db/src/schema ./packages/db/src/schema
+COPY packages/db/package.json ./packages/db/
+COPY packages/db/src/migrate.ts ./packages/db/src/migrate.ts
 COPY packages/db/drizzle ./packages/db/drizzle
 USER bun
 WORKDIR /app/packages/db

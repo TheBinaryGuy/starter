@@ -1,0 +1,16 @@
+diff --git a/package.json b/package.json
+index 066f2304eabeda74a4ad672bc99b7b26ff486440..8dc0d46613832e8f8f798c7c03091793d4002c94 100644
+--- a/package.json
++++ b/package.json
+@@ -300,7 +300,10 @@
+   "engines": {
+     "node": "^20.19.0 || >=22.12.0"
+   },
+-  "sideEffects": false,
++  "sideEffects": [
++    "./postgres/client/dist/index.js",
++    "./postgres/client/dist/node.js"
++  ],
+   "publishConfig": {
+     "provenance": true
+   },

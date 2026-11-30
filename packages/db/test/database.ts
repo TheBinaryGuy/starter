@@ -1,15 +1,15 @@
-import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Client } from 'pg';
+import { connect } from 'drizzle-orm/postgres';
 import type { TestProject } from 'vitest/node';
+import { migrateDatabase } from '../src/migrate';
 
 /*
  * A Vitest global setup for packages whose tests touch Postgres. Points them at
  * a throwaway database beside the configured one (`<name>_test_<package>`, or
  * TEST_DATABASE_URL as the base), creates it if missing, and applies the
- * checked-in migrations with drizzle-kit, so tests run against the same schema
+ * checked-in migrations with the app's driver, so tests run against the same schema
  * as production and never touch dev data. Each package gets its own database
  * because Turbo runs package suites in parallel.
  *
@@ -42,13 +42,10 @@ async function foreignMigrations(url: string) {
     const onDisk = new Set(
         readdirSync(join(root, 'packages/db/drizzle')).filter((entry) => /^\d{14}_/.test(entry)),
     );
-    const client = new Client({ connectionString: url });
-    await client.connect();
+    const client = await connect(url);
     try {
-        const ledger = await client.query<{ name: string }>(
-            'select name from drizzle.__drizzle_migrations',
-        );
-        return ledger.rows.some((row) => !onDisk.has(row.name));
+        const ledger = await client.query('select name from drizzle.__drizzle_migrations');
+        return ledger.rows.some(([name]) => !onDisk.has(String(name)));
     } catch {
         return false;
     } finally {
@@ -69,11 +66,10 @@ export function databaseSetup(suffix: string) {
         const name = testUrl.pathname.slice(1);
         if (!/^[a-z0-9_]+$/.test(name)) throw new Error(`Refusing to create database "${name}".`);
 
-        const admin = new Client({ connectionString: source });
-        await admin.connect();
+        const admin = await connect(source);
         const exists = await admin.query('select 1 from pg_database where datname = $1', [name]);
-        if (exists.rowCount === 0) await admin.query(`create database "${name}"`);
-        // Migrated by another branch: drizzle-kit would fail on migrations this checkout lacks.
+        if (exists.rows.length === 0) await admin.query(`create database "${name}"`);
+        // Migrated by another branch: the migrator would fail on migrations this checkout lacks.
         // The database is a throwaway, so start it again.
         else if (await foreignMigrations(testUrl.toString())) {
             await admin.query(`drop database "${name}" with (force)`);
@@ -81,13 +77,7 @@ export function databaseSetup(suffix: string) {
         }
         await admin.end();
 
-        const migrate = spawnSync('bun', ['x', 'drizzle-kit', 'migrate'], {
-            cwd: join(root, 'packages/db'),
-            env: { ...process.env, DATABASE_URL: testUrl.toString(), MIGRATION_DATABASE_URL: '' },
-            encoding: 'utf8',
-        });
-        if (migrate.status !== 0)
-            throw new Error(`Test database migration failed:\n${migrate.stderr}`);
+        await migrateDatabase(testUrl.toString());
 
         project.provide('databaseUrl', testUrl.toString());
     };
