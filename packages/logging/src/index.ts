@@ -2,6 +2,7 @@ export { createError, EvlogError, parseError, createLogger, initLogger, log } fr
 export type { RequestLogger } from 'evlog';
 export {
     loggingOptions,
+    runtimeLoggingOptions,
     redactEvent,
     sanitizeFailure,
     type Failure,

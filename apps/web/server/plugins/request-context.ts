@@ -1,4 +1,4 @@
-import { initLogger, loggingOptions, redactEvent } from '@repo/logging';
+import { initLogger, runtimeLoggingOptions } from '@repo/logging';
 import { definePlugin } from 'nitro';
 
 const oneRequestPerConnection = process.env.CI === 'true';
@@ -8,10 +8,7 @@ export default definePlugin((nitroApp) => {
     nitroApp.hooks.hook('request', (event) => {
         if (!privacyConfigured) {
             // Module options cross a JSON build boundary. Install the function policy at runtime.
-            initLogger({
-                ...loggingOptions,
-                redact: { ...loggingOptions.redact, transform: redactEvent },
-            });
+            initLogger(runtimeLoggingOptions);
             privacyConfigured = true;
         }
         event.req.context ??= {};

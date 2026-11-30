@@ -39,12 +39,14 @@ export const loggingOptions = {
     },
 };
 
+/* What a process installs at runtime: the options above plus the transform, a function that can't cross the build boundary. */
+export const runtimeLoggingOptions = {
+    ...loggingOptions,
+    redact: { ...loggingOptions.redact, transform: redactEvent },
+};
+
 export function initProcessLogger(service: string) {
-    initLogger({
-        ...loggingOptions,
-        env: { service },
-        redact: { ...loggingOptions.redact, transform: redactEvent },
-    });
+    initLogger({ ...runtimeLoggingOptions, env: { service } });
 }
 
 /* What an auth request's event keeps; everything else is dropped, whatever a handler attached. */
