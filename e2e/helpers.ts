@@ -5,7 +5,11 @@ export const password = 'correct horse battery';
 
 /* Submit buttons stay disabled until React hydrates; typing before then is reset. */
 export async function ready(page: Page, button: string) {
-    await expect(page.getByRole('button', { name: button, exact: true })).toBeEnabled();
+    // A cold dev server compiles the page for every worker at once before it hydrates, which
+    // takes longer than expect's 5 seconds on the first run after an install.
+    await expect(page.getByRole('button', { name: button, exact: true })).toBeEnabled({
+        timeout: 20_000,
+    });
 }
 
 /* A new account, confirmed through its email, signed in on /app. Returns its address. */
