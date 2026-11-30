@@ -23,7 +23,7 @@ Start a new project from the TheBinaryGuy/starter template, and get it running o
 
 Before anything else, ask me what to call the project, and wait for my answer. Use it as <project-name> below: lowercase, with hyphens instead of spaces (it becomes the folder name). Use the name as I wrote it for APP_NAME.
 
-1. Check the prerequisites: Git (`git --version`), Bun 1.4.4 or newer (`bun --version`) and Docker running (`docker info`). If one is missing, stop and tell me what to install.
+1. Check the prerequisites: Git (`git --version`), Bun 1.4.5 or newer (`bun --version`) and Docker running (`docker info`). If one is missing, stop and tell me what to install.
 2. Clone the starter with `git clone --depth 1 https://github.com/TheBinaryGuy/starter.git <project-name>` and work inside that folder from then on. Delete its .git folder and run `git init`, so the project starts with its own history.
 3. Read AGENTS.md and README.md before changing anything, and follow AGENTS.md from then on.
 4. Run `bun install`, then `bun run setup`, which writes .env with fresh secrets. Set APP_NAME in .env to the project's name as I wrote it.
@@ -38,7 +38,7 @@ Don't commit or push anything. When you're done, tell me the app's URL, the Mail
 
 ## Start by hand
 
-You need Git, [Bun](https://bun.sh) 1.4.4 or newer and Docker.
+You need Git, [Bun](https://bun.sh) 1.4.5 or newer and Docker.
 
 Clone the starter and give it a fresh history:
 
