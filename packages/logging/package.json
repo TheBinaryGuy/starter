@@ -8,6 +8,10 @@
             "types": "./src/index.ts",
             "default": "./src/index.ts"
         },
+        "./otlp": {
+            "types": "./src/otlp.ts",
+            "default": "./src/otlp.ts"
+        },
         "./nitro": {
             "types": "./src/nitro.ts",
             "default": "./src/nitro.ts"

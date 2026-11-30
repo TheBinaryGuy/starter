@@ -25,6 +25,10 @@ export const appEnv = createEnv({
         // Origins the browser may talk to besides the app, for the page's Content Security
         // Policy (an analytics endpoint, an object store). Space or comma separated.
         CSP_CONNECT_SRC: z.string().max(2000).optional(),
+        // An OpenTelemetry collector (OTLP over HTTP) that receives the server's logs. Unset, logs
+        // stay on stdout only. The _LOGS_ variant is a full URL; the other gets /v1/logs appended.
+        OTEL_EXPORTER_OTLP_ENDPOINT: z.url().optional(),
+        OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: z.url().optional(),
     },
     runtimeEnv: process.env,
     emptyStringAsUndefined: true,

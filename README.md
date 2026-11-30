@@ -10,7 +10,7 @@ A full-stack TypeScript monorepo to start projects from: TanStack Start, Elysia,
 - **Auth** (`packages/auth`): Better Auth with email and password, required email confirmation, password reset, session list and sign-out elsewhere, account deletion, and optional GitHub and Google sign-in. Rate limited in production, keyed on an address the client can't spoof.
 - **Database** (`packages/db`): Drizzle ORM 1.0 on Postgres 18, with checked-in migrations.
 - **Email** (`packages/emails`): React Email templates sent through SMTP, Resend, or the log. Mailpit catches everything locally.
-- **Logging** (`packages/logging`): evlog wide events with a request id, redaction of secrets and personal data, and errors stripped of their messages before they reach the browser.
+- **Logging** (`packages/logging`): evlog wide events with a request id, redaction of secrets and personal data, and errors stripped of their messages before they reach the browser. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to send them to an OpenTelemetry collector too.
 - **Security headers**: a per-request nonce Content Security Policy, HSTS on HTTPS, no framing.
 - **Tooling**: Turborepo, Oxlint, Oxfmt, TypeScript 7, Vitest against a real Postgres, Playwright, GitHub Actions, Docker Compose.
 
@@ -115,6 +115,16 @@ RESEND_API_KEY=…
 ```bash
 docker compose --env-file .env.production up -d --build --wait
 ```
+
+Logs go to stdout, where `docker compose logs web` shows them. To send them to an OpenTelemetry backend as well (Grafana Cloud, Honeycomb, Axiom, a collector of your own), add its OTLP/HTTP endpoint and any auth header to the same file:
+
+```bash
+OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp.example.com
+OTEL_EXPORTER_OTLP_HEADERS=authorization=Bearer%20…
+OTEL_SERVICE_NAME=my-app
+```
+
+Each request becomes one log record, after the same redaction as stdout. Only logs are sent: there are no traces or metrics.
 
 Put it behind a reverse proxy that terminates TLS, and set `TRUSTED_PROXY_HEADER` (for example `x-forwarded-for`) so rate limits see real client addresses. Rate limits are kept in memory, so they assume one web process; switch Better Auth's `rateLimit.storage` to `database` before running more than one.
 

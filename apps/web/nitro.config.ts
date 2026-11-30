@@ -10,6 +10,7 @@ export default defineConfig({
     plugins: [
         './server/plugins/environment.ts',
         './server/plugins/request-context.ts',
+        './server/plugins/otlp.ts',
         './server/plugins/security-headers.ts',
         './server/plugins/database.ts',
     ],
