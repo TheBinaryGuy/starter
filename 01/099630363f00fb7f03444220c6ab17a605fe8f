@@ -1,0 +1,25 @@
+apps/web/server/plugins/request-context.ts
+  s_157ed8b5e5e145::t_fadba167a12900 1,11
+packages/logging/src/index.ts
+  s_157ed8b5e5e145::t_632d8718033131 5
+packages/logging/src/otlp.test.ts
+  s_157ed8b5e5e145::t_8cbfb8365ff504 1-76
+packages/logging/src/privacy.ts
+  s_157ed8b5e5e145::t_148d9ae38bf895 42-47,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "01099630363f00fb7f03444220c6ab17a605fe8f",
+  "prompts": {},
+  "sessions": {
+    "s_157ed8b5e5e145": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6dca5c7-bd40-4aec-a8c9-1165c4647cf7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "TheBinaryGuy <hello@thebinary.dev>"
+    }
+  }
+}
