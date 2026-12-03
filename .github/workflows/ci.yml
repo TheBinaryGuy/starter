@@ -40,7 +40,7 @@ jobs:
             SMTP_REQUIRE_TLS: 'false'
             MAILPIT_WEB_PORT: 8025
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@v7
             - uses: oven-sh/setup-bun@v2
               with:
                   bun-version-file: package.json
@@ -55,7 +55,7 @@ jobs:
             - run: NODE_ENV=production bun run build
             - run: bunx playwright install --with-deps chromium
             - run: bun run e2e
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: playwright-report
