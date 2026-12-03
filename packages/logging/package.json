@@ -22,7 +22,7 @@
         "test": "vitest run"
     },
     "dependencies": {
-        "evlog": "2.37.2"
+        "evlog": "2.39.0"
     },
     "devDependencies": {
         "@repo/config": "workspace:*",
